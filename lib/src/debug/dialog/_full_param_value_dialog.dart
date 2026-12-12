@@ -117,7 +117,8 @@ class _FullParamValueDialogState extends State<_FullParamValueDialog> {
     );
   }
 
-  Widget _buildDialogActionButton(BuildContext context, {
+  Widget _buildDialogActionButton(
+    BuildContext context, {
     required String label,
     required IconData icon,
     required bool isPrimaryFilled,
@@ -125,13 +126,11 @@ class _FullParamValueDialogState extends State<_FullParamValueDialog> {
   }) {
     final Color backgroundColor = isPrimaryFilled
         ? context.faColors.action.fill.primary
-        : context.faColors.action.fill.primaryTonal;
+        : context.faColors.action.fill.secondary;
     final Color foregroundColor = isPrimaryFilled
         ? context.faColors.action.ink.onPrimaryFill
-        : context.faColors.action.ink.primary;
-    final Color borderColor = isPrimaryFilled
-        ? context.faColors.action.fill.primary
-        : context.faColors.action.stroke.primary;
+        : context.faColors.action.ink.onSecondaryFill;
+    final Color borderColor = context.faColors.action.stroke.primary;
 
     return InkWell(
       onTap: onTap,
