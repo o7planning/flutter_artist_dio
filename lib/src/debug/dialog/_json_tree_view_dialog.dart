@@ -57,7 +57,7 @@ class __RestJsonTreeViewDialogState extends State<_RestJsonTreeViewDialog> {
               if (!showTree)
                 _TextView(
                   text:
-                      FaJsonUtils.toBeautifulJson(widget.jsonObjOrArray) ?? "",
+                  FaJsonUtils.toBeautifulJson(widget.jsonObjOrArray) ?? "",
                 ),
               Positioned(top: 5, right: 5, child: _buildControlBar()),
             ],
@@ -123,8 +123,7 @@ class __RestJsonTreeViewDialogState extends State<_RestJsonTreeViewDialog> {
   }
 }
 
-Future<void> showJsonTreeViewDialog(
-  BuildContext context, {
+Future<void> showJsonTreeViewDialog(BuildContext context, {
   Key? key,
   required Object jsonObjOrArray,
 }) async {

@@ -72,16 +72,16 @@ class DioFaErrorUtils {
         );
       } else if (jsonObj is Map<String, dynamic>) {
         String? errorMessage =
-            errorInfoExtractor.extractErrorMessage(errorJson: jsonObj);
+        errorInfoExtractor.extractErrorMessage(errorJson: jsonObj);
         List<String>? errorDetails =
-            errorInfoExtractor.extractErrorDetails(errorJson: jsonObj);
+        errorInfoExtractor.extractErrorDetails(errorJson: jsonObj);
         //
         return ApiError(
           statusCode: errorResponse.statusCode,
           statusMessage: errorResponse.statusMessage,
           errorType: apiErrorType,
           errorMessage:
-              errorMessage ?? errorResponse.statusMessage ?? "Unknown Error",
+          errorMessage ?? errorResponse.statusMessage ?? "Unknown Error",
           errorDetails: errorDetails,
         );
       } else if (jsonObj is List) {
@@ -91,7 +91,7 @@ class DioFaErrorUtils {
           errorType: apiErrorType,
           originErrorText: responseErrorData,
           errorMessage:
-              errorResponse.statusMessage ?? "Unknown Error Message (Array)",
+          errorResponse.statusMessage ?? "Unknown Error Message (Array)",
           errorDetails: null,
         );
       } else {
@@ -106,16 +106,16 @@ class DioFaErrorUtils {
       }
     } else if (responseErrorData is Map<String, dynamic>) {
       String? errorMessage =
-          errorInfoExtractor.extractErrorMessage(errorJson: responseErrorData);
+      errorInfoExtractor.extractErrorMessage(errorJson: responseErrorData);
       List<String>? errorDetails =
-          errorInfoExtractor.extractErrorDetails(errorJson: responseErrorData);
+      errorInfoExtractor.extractErrorDetails(errorJson: responseErrorData);
       //
       return ApiError(
         errorType: apiErrorType,
         statusCode: errorResponse.statusCode,
         statusMessage: errorResponse.statusMessage,
         errorMessage:
-            errorMessage ?? errorResponse.statusMessage ?? "Unknown Error.",
+        errorMessage ?? errorResponse.statusMessage ?? "Unknown Error.",
         errorDetails: errorDetails,
       );
     } else {

@@ -24,7 +24,7 @@ ListData<ITEM> _convertToListData<ITEM>({
           throw ApiError(
             errorType: ApiErrorType.conversion,
             errorMessage:
-                "Item conversion returned null. Structural integrity violation for type: $ITEM.",
+            "Item conversion returned null. Structural integrity violation for type: $ITEM.",
           );
         }
         parsedItems.add(item);

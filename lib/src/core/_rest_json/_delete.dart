@@ -11,18 +11,17 @@ part of '../../../flutter_artist_dio.dart';
 //     CancelToken? cancelToken,
 // });
 //
-Future<ApiResult<D>> _jsonDelete<D>(
-  Dio dio,
-  String path, {
-  required FaJsonConverter<D>? jsonConverter,
-  required ErrorInfoExtractor errorInfoExtractor,
-  bool showDebug = false,
-  //
-  Object? data,
-  Map<String, dynamic>? queryParameters,
-  Options? options,
-  CancelToken? cancelToken,
-}) async {
+Future<ApiResult<D>> _jsonDelete<D>(Dio dio,
+    String path, {
+      required FaJsonConverter<D>? jsonConverter,
+      required ErrorInfoExtractor errorInfoExtractor,
+      bool showDebug = false,
+      //
+      Object? data,
+      Map<String, dynamic>? queryParameters,
+      Options? options,
+      CancelToken? cancelToken,
+    }) async {
   try {
     final response = await dio.delete(
       path,

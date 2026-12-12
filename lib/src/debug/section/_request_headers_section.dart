@@ -107,13 +107,17 @@ class _RequestHeadersSection extends StatelessWidget {
   //   return "${text.substring(0, maxLength)}...";
   // }
 
-  Widget _buildInfoRow(
-      BuildContext context, IconData icon, String label, String text,
+  Widget _buildInfoRow(BuildContext context, IconData icon, String label,
+      String text,
       {Color? textColor}) {
     return IconLabelSelectableText(
       icon: Icon(icon,
           size: defaultIconSize,
-          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
+          color: Theme
+              .of(context)
+              .colorScheme
+              .primary
+              .withValues(alpha: 0.7)),
       label: label,
       text: text,
       labelStyle: defaultLabelStyle(context),

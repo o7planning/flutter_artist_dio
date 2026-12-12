@@ -12,18 +12,17 @@ part of '../../../flutter_artist_dio.dart';
 //     ProgressCallback? onReceiveProgress,
 // });
 //
-Future<ApiResult<List<int>?>> _binaryGet(
-  Dio dio,
-  String path, {
-  required ErrorInfoExtractor errorInfoExtractor,
-  bool showDebug = false,
-  //
-  ProgressCallback? onReceiveProgress,
-  Map<String, dynamic>? queryParameters,
-  CancelToken? cancelToken,
-  Object? data,
-  Options? options,
-}) async {
+Future<ApiResult<List<int>?>> _binaryGet(Dio dio,
+    String path, {
+      required ErrorInfoExtractor errorInfoExtractor,
+      bool showDebug = false,
+      //
+      ProgressCallback? onReceiveProgress,
+      Map<String, dynamic>? queryParameters,
+      CancelToken? cancelToken,
+      Object? data,
+      Options? options,
+    }) async {
   try {
     // Make a GET request to fetch the file data as bytes.
     final Response<List<int>> response = await dio.get<List<int>>(

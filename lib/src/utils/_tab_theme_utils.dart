@@ -12,7 +12,7 @@ class TabThemeUtils {
     final borderSide = BorderSide(color: borderColor, width: 1);
     final borderSideSelected = BorderSide(color: selectedTabColor, width: 2.0);
     final borderSideNone =
-        const BorderSide(color: Colors.transparent, width: 0);
+    const BorderSide(color: Colors.transparent, width: 0);
 
     TabbedViewThemeData themeData = TabbedViewThemeData.underline();
 
@@ -99,15 +99,15 @@ class TabThemeUtils {
   static Color getTabTextColor(BuildContext context, TabStatus status) {
     switch (status) {
       case TabStatus.selected:
-        // High-readability active ink safely anchored by the core framework rule
+      // High-readability active ink safely anchored by the core framework rule
         return context.faColors.ink.primary;
 
       case TabStatus.hovered:
-        // Mid-frequency secondary accompaniment ink for interactive feedback
+      // Mid-frequency secondary accompaniment ink for interactive feedback
         return context.faColors.ink.secondary;
 
       case TabStatus.unselected:
-        // Low-frequency quiet ink optimized for background layout elements
+      // Low-frequency quiet ink optimized for background layout elements
         return context.faColors.ink.tertiary;
     }
   }

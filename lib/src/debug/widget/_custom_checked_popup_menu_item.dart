@@ -37,12 +37,12 @@ class _CustomCheckedPopupMenuItemState<T>
     final Color iconColor = !widget.enabled
         ? theme.disabledColor
         : (widget.checked
-            ? colorScheme.primary
-            : theme.iconTheme.color ?? colorScheme.onSurfaceVariant);
+        ? colorScheme.primary
+        : theme.iconTheme.color ?? colorScheme.onSurfaceVariant);
 
     return InkWell(
       onTap:
-          widget.enabled ? () => Navigator.pop<T>(context, widget.value) : null,
+      widget.enabled ? () => Navigator.pop<T>(context, widget.value) : null,
       child: Container(
         padding: widget.padding ?? const EdgeInsets.symmetric(horizontal: 16.0),
         height: widget.height,
