@@ -9,45 +9,50 @@ class _RequestBodySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Map<String, dynamic> mapData = apiLogData.requestLogData.mapData;
-    dynamic rawBody = apiLogData.requestLogData.data;
+    final Map<String, dynamic> mapData = apiLogData.requestLogData.mapData;
+    final dynamic rawData = apiLogData.requestLogData.data;
 
     return _CustomAppContainer.transparent(
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
-      child: _buildBodyContent(context, mapData, rawBody),
+      padding: const EdgeInsets.all(6),
+      child: _buildBodyContent(context, mapData, rawData),
     );
   }
 
   Widget _buildBodyContent(
-      BuildContext context, Map<String, dynamic> mapData, dynamic rawData) {
+    BuildContext context,
+    Map<String, dynamic> mapData,
+    dynamic rawData,
+  ) {
     if (mapData.isNotEmpty) {
-      return _JsonTreeView(
-        jsonObjOrArray: mapData,
-        isTree: false,
+      return _KeyValueParamsView(
+        params: mapData,
+        emptyMessage: 'Request Body is Empty',
+        emptyIcon: Icons.data_object_outlined,
       );
     }
-    if (rawData != null) {
-      String displayBody = "";
-      if (rawData is String) {
-        displayBody = rawData;
-      } else {
-        displayBody = rawData.toString();
-      }
 
+    if (rawData != null) {
+      final String displayBody =
+          rawData is String ? rawData : rawData.toString();
       if (displayBody.trim().isNotEmpty) {
-        return SingleChildScrollView(
-          child: _TextView(text: displayBody),
+        return _KeyValueParamsView(
+          params: {'rawBody': displayBody},
+          emptyMessage: 'Request Body is Empty',
+          emptyIcon: Icons.data_object_outlined,
         );
       }
     }
 
     return _buildEmptyState(
-        context, "Request Body is Empty", Icons.data_object_outlined);
+      context,
+      'Request Body is Empty',
+      Icons.data_object_outlined,
+    );
   }
 
   Widget _buildEmptyState(BuildContext context, String message, IconData icon) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

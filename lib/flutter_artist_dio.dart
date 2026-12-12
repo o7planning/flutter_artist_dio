@@ -14,6 +14,7 @@ import 'package:flutter_artist_core/flutter_artist_core.dart';
 import 'package:flutter_artist_dio/src/core/_model/detailed_data.dart';
 import 'package:flutter_artist_dio/src/core/_utils/dio_error_utils.dart';
 import 'package:flutter_artist_dio/src/utils/_tab_theme_utils.dart';
+import 'package:flutter_artist_styles/flutter_artist_styles.dart';
 import 'package:hovering/hovering.dart';
 import 'package:tabbed_view/tabbed_view.dart';
 
@@ -49,6 +50,7 @@ part 'src/debug/json_tree/_node_data.dart';
 part 'src/debug/section/_json_tree_view.dart';
 part 'src/debug/section/_path_section.dart';
 part 'src/debug/section/_request_body_section.dart';
+part 'src/debug/section/_key_value_params_view.dart';
 part 'src/debug/section/_request_headers_section.dart';
 part 'src/debug/section/_request_list_section.dart';
 part 'src/debug/section/_request_query_params_section.dart';
